@@ -4,9 +4,9 @@ from typing import *
 import attr
 
 six_part = re.compile(
-    "^(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3})$"
+    "^(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})$"
 )
-five_part = re.compile("^(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3})$")
+five_part = re.compile("^(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})\\D(\\d{1,3})$")
 
 
 def allowed_range_for_obis_code(instance, attribute, value: int):
