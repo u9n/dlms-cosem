@@ -88,6 +88,8 @@ class ProfileGenericBufferParser:
 
                         else:
                             parsed_column.append(None)
+                    else:
+                        parsed_column.append(None)
 
             parsed_entries.append(parsed_column)
 

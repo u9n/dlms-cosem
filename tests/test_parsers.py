@@ -38,3 +38,24 @@ def test_parse_buffer():
     assert result[0][0].attribute.interface == enumerations.CosemInterface.CLOCK
     assert result[0][0].attribute.instance.to_string() == "0-0:1.0.0.255"
     assert (result[1][0].value - result[0][0].value).total_seconds() == 60 * 60
+
+
+def test_null_value_keeps_its_column():
+    parser = ProfileGenericBufferParser(
+        capture_objects=[
+            cosem.CosemAttribute(
+                interface=enumerations.CosemInterface.REGISTER,
+                instance=cosem.Obis(1, 0, group_c, 8, 0, 255),
+                attribute=2,
+            )
+            for group_c in (1, 2)
+        ],
+        capture_period=60,
+    )
+
+    result = parser.parse_entries([[10, 20], [None, 21]])
+
+    assert [len(entry) for entry in result] == [2, 2]
+    assert result[1][0] is None
+    assert result[1][1].value == 21
+    assert result[1][1].attribute == parser.capture_objects[1]
