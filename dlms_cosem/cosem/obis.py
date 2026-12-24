@@ -67,6 +67,7 @@ class Obis:
                 c=int(parts[2]),
                 d=int(parts[3]),
                 e=int(parts[4]),
+                f=int(parts[5]),
             )
         five_match = re.match(five_part, obis_string)
         if five_match:
