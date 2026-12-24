@@ -29,3 +29,21 @@ class TestVisibleString:
         obj = dlms_data.VisibleStringData(value=decoded)
 
         assert obj.to_bytes() == encoded
+
+
+class TestLongVariableLengthData:
+    @pytest.mark.parametrize(
+        "length,encoded_length",
+        [
+            (127, b"\x7f"),
+            (128, b"\x81\x80"),
+            (255, b"\x81\xff"),
+            (256, b"\x82\x01\x00"),
+        ],
+    )
+    def test_octet_string(self, length, encoded_length):
+        value = b"\x01" * length
+        encoded = dlms_data.OctetStringData(value=value).to_bytes()
+
+        assert encoded == b"\x09" + encoded_length + value
+        assert parse_as_dlms_data(encoded) == value
