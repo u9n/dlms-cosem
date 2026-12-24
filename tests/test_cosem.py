@@ -36,3 +36,8 @@ class TestObis:
     def test_non_parsable_raises_value_error(self):
         with pytest.raises(ValueError):
             cosem.Obis.from_string("1.8.0")
+
+    @pytest.mark.parametrize("value", [-1, 256, 999])
+    def test_value_group_out_of_range_raises_value_error(self, value: int):
+        with pytest.raises(ValueError):
+            cosem.Obis(1, 0, 1, 8, value)
