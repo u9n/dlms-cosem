@@ -11,7 +11,7 @@ five_part = re.compile("^(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3}).(\\d{1,3})$
 
 def allowed_range_for_obis_code(instance, attribute, value: int):
 
-    if 0 > value > 255:
+    if not 0 <= value <= 255:
         raise ValueError("An obis can only be between 0 - 255")
 
 
