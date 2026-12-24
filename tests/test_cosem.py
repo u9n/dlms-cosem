@@ -25,6 +25,8 @@ class TestObis:
             ("1-0-1-8-0", cosem.Obis(1, 0, 1, 8, 0, 255)),
             ("1.0.1.8.0.255", cosem.Obis(1, 0, 1, 8, 0, 255)),
             ("1.0.1.8.0", cosem.Obis(1, 0, 1, 8, 0, 255)),
+            ("1-0:1.8.100", cosem.Obis(1, 0, 1, 8, 100, 255)),
+            ("1-0:1.8.128", cosem.Obis(1, 0, 1, 8, 128, 255)),
         ],
     )
     def test_obis_from_string(self, test_input: str, expected: cosem.Obis):
